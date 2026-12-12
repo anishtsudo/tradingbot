@@ -1,5 +1,6 @@
 from lstm import *
 from connect_db import *
+from risk import risk_metrics
 import collections
 def simulate(data, money, threshold, features):
 	"""
@@ -134,7 +135,7 @@ def simulate(data, money, threshold, features):
 	#print("^^^^^^^^^^^^^", pred_values)
 
 
-	return {"money_history": money_history, "stock_history": stock_history, "profit_history": profit_history,"pred_values": pred_values, "buy_sell_dates": date_results, "percent_gain": round(percent_gain,2), "profit": round(profit, 2) , "market_gain": round(market_percent_gain, 2), "num_buys": num_buys, "num_sells": num_sells}
+	return {"money_history": money_history, "stock_history": stock_history, "profit_history": profit_history,"pred_values": pred_values, "buy_sell_dates": date_results, "percent_gain": round(percent_gain,2), "profit": round(profit, 2) , "market_gain": round(market_percent_gain, 2), "num_buys": num_buys, "num_sells": num_sells, "risk": risk_metrics(account_value_history, initial)}
 
 
 if __name__ == "__main__":

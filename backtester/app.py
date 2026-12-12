@@ -121,6 +121,7 @@ def backtest():
         market_percent_profit: float | the profit that can be made if just buying and holding
         buy_num_trades: int | the number of buy trades
         sell_num_trades: int | the number of sell trades
+        risk: dict | max drawdown, annualised volatility and Sharpe ratio
     """
     
     global shouldPredict
@@ -156,7 +157,7 @@ def backtest():
 
         shouldPredict = False
 
-        return jsonify({"money_history": simulation_res['money_history'], "has_data": True, "profit_history": simulation_res['profit_history'], 'stock_history': simulation_res['stock_history'], "dates": data['dates'], 'prices': data['prices'], "pred_values": simulation_res['pred_values'], "date_lines": date_lines, "buy_sell_dates": simulation_res['buy_sell_dates'], "percent_profit": simulation_res['percent_gain'], "money_profit": simulation_res["profit"], "market_percent_profit": simulation_res["market_gain"], 'buy_num_trades': simulation_res['num_buys'], 'sell_num_trades': simulation_res['num_sells']})
+        return jsonify({"money_history": simulation_res['money_history'], "has_data": True, "profit_history": simulation_res['profit_history'], 'stock_history': simulation_res['stock_history'], "dates": data['dates'], 'prices': data['prices'], "pred_values": simulation_res['pred_values'], "date_lines": date_lines, "buy_sell_dates": simulation_res['buy_sell_dates'], "percent_profit": simulation_res['percent_gain'], "money_profit": simulation_res["profit"], "market_percent_profit": simulation_res["market_gain"], 'buy_num_trades': simulation_res['num_buys'], 'sell_num_trades': simulation_res['num_sells'], 'risk': simulation_res['risk']})
 
     else:
         return jsonify({})

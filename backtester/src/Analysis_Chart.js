@@ -38,6 +38,9 @@ export const Analysis_Chart = () => {
     const [numBuyTrades, setNumBuyTrades] = useState(['None'])
     //number of sell trades
     const [numSellTrades, setNumSellTrades] = useState(['None'])
+    //max drawdown, volatility and Sharpe ratio
+    const [risk, setRisk] = useState({})
+    const asPercent = value => value == null ? 'None' : (value * 100).toFixed(2) + '%'
 
 
     //query backend at 1 second intervals for data to display
@@ -63,6 +66,7 @@ export const Analysis_Chart = () => {
                             setMarketPercentProfit(myData['market_percent_profit'])
                             setNumBuyTrades(myData['buy_num_trades'])
                             setNumSellTrades(myData['sell_num_trades'])
+                            setRisk(myData['risk'])
                         }
                     },
                 )
@@ -144,6 +148,21 @@ export const Analysis_Chart = () => {
                         <div id="metric" >
                             <h1 id='metricName'> Sell Trades: </h1>
                             <p> {numSellTrades}</p>
+                        </div>
+
+                        <div id="metric" >
+                            <h1 id='metricName'> Max Drawdown: </h1>
+                            <p> {asPercent(risk.max_drawdown)}</p>
+                        </div>
+
+                        <div id="metric" >
+                            <h1 id='metricName'> Volatility (yearly): </h1>
+                            <p> {asPercent(risk.volatility)}</p>
+                        </div>
+
+                        <div id="metric" >
+                            <h1 id='metricName'> Sharpe Ratio: </h1>
+                            <p> {risk.sharpe_ratio ?? 'None'}</p>
                         </div>
 
                     </div>
